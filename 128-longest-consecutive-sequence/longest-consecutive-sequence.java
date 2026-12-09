@@ -6,18 +6,18 @@ class Solution {
             set.add(nums[i]);
         }
 
-
         int longest = 0;
         for(int a:set){
             if(!set.contains(a-1)){
                 int len = 1;
                 while(set.contains(a+len)){
                     len++;
+                    
                 }
-
-                longest =Math.max(longest,len);
+                longest = Math.max(len,longest);
             }
         }
         return longest;
     }
+
 }
