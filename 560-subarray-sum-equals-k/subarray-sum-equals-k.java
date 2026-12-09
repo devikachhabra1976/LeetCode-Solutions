@@ -7,7 +7,7 @@ class Solution {
         int count = 0;
         for(int i=0;i<n;i++){
             pre+=nums[i];
-            if(map.containsKey(pre - k)){
+            if(map.containsKey(pre-k)){
                 count+=map.get(pre-k);
             }
             map.put(pre,map.getOrDefault(pre,0)+1);
