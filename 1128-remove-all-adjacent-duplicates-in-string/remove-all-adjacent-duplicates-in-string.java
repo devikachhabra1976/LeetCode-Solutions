@@ -9,9 +9,10 @@ class Solution {
                 st.pop();
             }
             else{
-                st.push(s.charAt(i));
+            st.push(s.charAt(i));
             }
         }
+
         while(!st.isEmpty()){
             sb.append(st.pop());
         }
