@@ -3,10 +3,9 @@ class Solution {
         int n = nums.length;
         for(int i=0;i<n;i++){
             if(nums[i]==0){
-                nums[i] = -1;
+                nums[i]=-1;
             }
         }
-
         HashMap<Integer,Integer> map = new HashMap<>();
         map.put(0,-1);
         int sum = 0;
@@ -16,8 +15,9 @@ class Solution {
             if(map.containsKey(sum)){
                 len = Math.max(len,i-map.get(sum));
             }
-            else
+            else{
             map.put(sum,i);
+            }
         }
         return len;
     }
