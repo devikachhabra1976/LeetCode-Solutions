@@ -12,12 +12,11 @@ class Solution {
             st.push(s.charAt(i));
             }
         }
-
         while(!st.isEmpty()){
             sb.append(st.pop());
         }
-
         sb.reverse();
         return sb.toString();
+
     }
 }
