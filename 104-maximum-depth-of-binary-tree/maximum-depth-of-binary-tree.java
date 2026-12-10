@@ -15,9 +15,9 @@
  */
 class Solution {
     public int maxDepth(TreeNode root) {
-        if(root == null) return 0;
-        int left_h = maxDepth(root.left);
-        int right_h = maxDepth(root.right);
-        return 1+Math.max(left_h,right_h);
+        if(root ==  null) return 0;
+        int leftH = maxDepth(root.left);
+        int rightH = maxDepth(root.right);
+        return 1+Math.max(leftH,rightH);
     }
 }
