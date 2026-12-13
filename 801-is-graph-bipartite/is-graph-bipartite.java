@@ -8,7 +8,7 @@ class Solution {
         for(int i=0;i<n;i++){
             if(color[i]==-1){
                 q.add(i);
-                color[i]=-1;
+                color[i]=0;
                 while(!q.isEmpty()){
                     int node = q.poll();
                     for(int it:graph[node]){
