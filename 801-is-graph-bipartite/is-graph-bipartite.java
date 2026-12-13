@@ -1,29 +1,28 @@
 class Solution {
+    public boolean dfs(int node,int col,int[] color,int[][] graph){
+        color[node] = col;
+        for(int it:graph[node]){
+            if(color[it]==-1){
+            if(!dfs(it,1-col,color,graph)){
+                return false;
+            }
+            }
+            else if(color[it]==color[node]){
+                return false;
+            }
+        }
+        return true;
+    }
     public boolean isBipartite(int[][] graph) {
         int n = graph.length;
         int[] color = new int[n];
         Arrays.fill(color,-1);
-
-        Queue<Integer> q = new LinkedList<>();
         for(int i=0;i<n;i++){
             if(color[i]==-1){
-                q.add(i);
-                color[i]=0;
-                while(!q.isEmpty()){
-                    int node = q.poll();
-                    for(int it:graph[node]){
-                        if(color[it]==-1){
-                            color[it]=1-color[node];
-                            q.add(it);
-                        }
-
-                        else if(color[it]==color[node]){
-                            return false;
-                        }
-                    }
-                }
-
+            if(!dfs(i,0,color,graph)){
+                return false;
             }
+        }
         }
         return true;
     }
